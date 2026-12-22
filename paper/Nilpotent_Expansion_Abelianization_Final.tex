@@ -1,0 +1,578 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Sone}{\mathbb{S}^1}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\round}{\operatorname{round}}
+
+\title{\textbf{Expansion and Relaxation Through Abelianization:\\Weighted Nilpotent Walks and the Isoperimetric Profile of Random Abelian Cayley Graphs}}
+\author{Tuomas Peronvuo\\{\normalsize Independent Researcher}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a nontrivial finite nilpotent group of class $L$, let $\mu$ be any generating probability measure on $G$, and let $A = G/[G,G]$ be its abelianization. We establish unconditional quantitative comparisons between the edge expansion (Cheeger constant $h_G$) and relaxation time ($t_G$) of the walk on $G$ and those of its projection to $A$. Our main deterministic result bounds the $L^2$-energy of the entire nonabelian subspace from below by a class-dependent multiple of $h_A$, yielding
+\[
+\frac{h_A}{1 + 24(3\cdot 2^{L-2} - 2)^2} \le h_G \le h_A \qquad (L \ge 2),
+\]
+with no restriction on degree, rank, symmetry, or minimum generator weight. In particular, every sufficiently slow spectral mode of the symmetrized Laplacian factors through $A$. The proof selects a minimum-displacement commutator tuple for each irreducible representation vector and varies only its most expensive slot.
+
+For the relaxation-time comparison $t_G / t_A$, a weighted central-extension argument gives $1 \le t_G/t_A \le (2p_*/(p_*-1))^{L-1} \le 4^{L-1}$, where $p_*$ is the smallest prime dividing $|G|$; the base $4$ is sharp in exponential order via dihedral $2$-groups. We refute the stronger prime-sensitive proposal $(p_*/(p_*-1))^{2L-2}$ of Hermon, Huang, and Salez (Conjecture~2, October 2026) at class $L = 2$ for every odd prime $p_*$ via the Heisenberg walk on $\F_{p_*}^3$, whose exact ratio is $(1 - p_*^{-1/2})^{-1} > (p_*/(p_*-1))^2$.
+
+For $k$ independent uniform generators on an abelian group $A$ of order $n$ and rank $d(A)$ with $s = k - d(A) \to \infty$, we establish a simultaneous isoperimetric profile bound $c w m^{-1/k} \le h_A(m) \le 2 m^{-1/k}$ for all $1 \le m \le n/2$, where $w = \max\{1/k, \eta/\log(e/\eta)\}$ and $\eta = \min\{1, (s/k)\log(2 n^{1/k})\}$, proved sharp up to absolute factors on $\F_q^{k-s}$. This disproves Conjecture~2 in \S8 of Hermon and Olesker-Taylor (\emph{Annals of Applied Probability}, 2023) even on connected binary Cayley graphs, while supplying a rank-sensitive correction. Finally, for bounded class $L$ and proportional excess $s \ge \delta k$, we prove that $h_G \asymp_{\delta, L} B^{-1}$ and $\lambda_G \asymp_{\delta, L} B^{-2}$ ($B = |A|^{1/k}$) simultaneously for arbitrary lifts of the projected generators, and when $B \to \infty$,
+\[
+1 - O_{\delta, L}(B^{-1/2}) \le \frac{h_G}{h_A} \le 1, \qquad \lambda_G = \lambda_A
+\]
+with high probability, making noncommutativity asymptotically invisible to both expansion and the spectral gap. All proofs are unconditional.
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Conventions and Main Results}
+\label{sec:intro}
+% ==============================================================================
+
+Let $G$ be a nontrivial finite nilpotent group of nilpotency class $L \ge 1$. Define the lower central series inductively by $G_1 = G$ and $G_{j+1} = [G_j, G]$, so that $G_L \neq \{1\}$ and $G_{L+1} = \{1\}$. We use the commutator convention $[x, y] = x y x^{-1} y^{-1}$ and left-nested commutators $[x_1, x_2, \dots, x_j] = [[x_1, \dots, x_{j-1}], x_j]$. Let $A = G/[G, G] = G/G_2$ denote the abelianization of $G$; since $G$ is nontrivial and nilpotent, $n := |A| \ge 2$ (otherwise $G = G_2 = \dots = G_{L+1} = \{1\}$). Let $\mu$ be any generating probability measure on $G$, and push $\mu$ forward to every quotient of $G$, retaining all weights and loops. Write $\check{\mu}(g) = \mu(g^{-1})$ and $\mu_{\mathrm{sym}} = (\mu + \check{\mu})/2$ for the additive symmetrization of $\mu$.
+
+Equip $G$ with the uniform probability measure $\pi(S) = |S|/|G|$ and the corresponding $L^p(G, \pi)$ norms. For $g \in G$, let $R_g f(x) = f(x g)$ be the right-translation operator. Define the Dirichlet energy and normalized edge boundary of $f : G \to \mathbb{C}$ by
+\[
+\mathcal{E}_G(f) = \frac{1}{2}\E_{g \sim \mu}\|R_g f - f\|_2^2, \qquad
+b_G(f) = \frac{1}{2}\E_{g \sim \mu}\|R_g f - f\|_1.
+\]
+Because right multiplication by $g$ is a bijection on $G$, $\|R_{g^{-1}} f - f\|_p = \|R_g f - f\|_p$ for every $p \ge 1$, so replacing $\mu$ by $\mu_{\mathrm{sym}}$ leaves $\mathcal{E}_G(f)$ and $b_G(f)$ identically unchanged. For an indicator $f = \1_S$, $\mathcal{E}_G(\1_S) = b_G(\1_S)$ equals the stationary probability flow out of $S$. Define the conductance, isoperimetric profile, and Cheeger constant by
+\[
+\Phi_G(S) = \frac{b_G(\1_S)}{\pi(S)}, \qquad
+h_G(m) = \min_{1 \le |S| \le m} \Phi_G(S), \qquad
+h_G = h_G\!\left(\lfloor |G|/2 \rfloor\right).
+\]
+Let $\lambda_G = \inf\{\mathcal{E}_G(f) : \sum_{x \in G} f(x) = 0,\ \|f\|_2 = 1\}$ be the spectral gap of the symmetrized rate-$1$ continuous-time walk, and let $t_G = 1/\lambda_G$ be its relaxation time. Testing $\lambda_G$ on the centered indicator $\1_S - \pi(S)$ of an optimal cut ($\pi(S) \le 1/2$) gives $\lambda_G \le \Phi_G(S)/(1 - \pi(S)) \le 2 h_G$. Let $P_A : L^2(G) \to L^2(G)$ denote orthogonal projection onto functions constant on cosets of $[G, G]$ (averaging along the fibers of $G \to A$). Use the analogous symbols $\mathcal{E}_A, b_A, \Phi_A, h_A(m), h_A, \lambda_A, t_A$ on $A$.
+
+\begin{theorem}[Degree-Free Cheeger Comparison and Slow-Mode Rigidity]
+\label{thm:cheeger}
+Let $G$ be a finite nilpotent group of class $L \ge 2$ with any generating probability measure $\mu$. Set $l_r = 3\cdot 2^{r-1} - 2$ for $r \ge 1$ and $C_L = 12 l_{L-1}^2$. Then for every $f \in L^2(G)$,
+\begin{equation}
+\label{eq:thm1}
+\|(I - P_A) f\|_2^2 \le \frac{C_L}{h_A}\mathcal{E}_G(f), \qquad
+\frac{h_A}{1 + 2 C_L} \le h_G \le h_A.
+\end{equation}
+In particular, every eigenspace of the symmetrized Laplacian with eigenvalue strictly below $h_A / C_L$ consists exclusively of lifts of eigenfunctions on $A$. Whenever $\lambda_A < h_A / C_L$, we have $\lambda_G = \lambda_A$ identically. (At $L = 1$, $P_A = I$ and $h_G = h_A$.)
+\end{theorem}
+
+\begin{theorem}[Relaxation-Time Bounds and Odd-Prime Counterexample]
+\label{thm:relaxation}
+Let $G$ be a nontrivial finite nilpotent group of class $L \ge 1$, let $p_*$ be the smallest prime dividing $|G|$, and let $\mu$ be any generating probability measure. Then
+\begin{equation}
+\label{eq:thm2}
+1 \le \frac{t_G}{t_A} \le \left(\frac{2 p_*}{p_* - 1}\right)^{L - 1} \le 4^{L - 1}.
+\end{equation}
+The exponential base $4$ is sharp up to multiplicative constants (attained by dihedral $2$-groups). However, the stronger prime-sensitive bound $(p_*/(p_* - 1))^{2L-2}$ proposed in \cite[Conjecture~2]{HHS26} is false: at class $L = 2$, for every odd prime $p_*$ there exists a symmetric uniform generating walk on the Heisenberg group over $\F_{p_*}$ satisfying
+\begin{equation}
+\label{eq:heisenberg_ratio}
+\frac{t_G}{t_A} = \frac{1}{1 - p_*^{-1/2}} > \left(\frac{p_*}{p_* - 1}\right)^2.
+\end{equation}
+In particular, even an upper bound of the form $1 + O(L/p_*)$ fails at fixed class $L = 2$.
+\end{theorem}
+
+\paragraph{Random generator model.}
+For a finite abelian group $A$ of order $n \ge 2$ and minimal generating set size $d = d(A)$, sample $k$ independent uniform elements $z_1, \dots, z_k \in A$ with replacement and give each occurrence weight $1/k$. For a nilpotent group $G$ with abelianization $A$, we may sample $k$ independent uniform elements of $G$, or more generally sample $(z_1, \dots, z_k)$ in $A$ and choose \emph{arbitrary} lifts $g_1, \dots, g_k \in G$ (even adversarially after observing $(z_1, \dots, z_k)$). For $s = k - d(A) > 0$, define
+\[
+B = n^{1/k}, \qquad
+\eta = \min\!\left\{1,\ \frac{s}{k}\log(2B)\right\}, \qquad
+w = \max\!\left\{\frac{1}{k},\ \frac{\eta}{\log(e/\eta)}\right\},
+\]
+where all logarithms are natural. High probability means probability tending to $1$ as $k \to \infty$ along any sequence satisfying the stated hypotheses.
+
+\begin{theorem}[Simultaneous Abelian Isoperimetric Profile and Rank-Sharpness]
+\label{thm:profile}
+If $s = k - d(A) \to \infty$, then with high probability, simultaneously for every integer $1 \le m \le n/2$,
+\begin{equation}
+\label{eq:profile}
+c w m^{-1/k} \le h_A(m) \le 2 m^{-1/k}
+\end{equation}
+for an absolute constant $c > 0$. The dependence on $w$ at $m = \lfloor n/2 \rfloor$ is sharp up to absolute factors on elementary abelian groups $\F_q^{k-s}$ (allowing the prime $q$ to vary). In particular, Conjecture~2 in \S8 of Hermon and Olesker-Taylor~\cite{HOT23} fails as stated even when restricted to connected binary Cayley graphs ($q = 2$, $k = d + \lceil\sqrt{d}\rceil$). For any nilpotent group $G$ of bounded class $L$ with abelianization $A$, Theorem~\ref{thm:cheeger} gives $h_G \gtrsim_L w/B$ and $h_G \le 4/B$ with high probability simultaneously for all lifts.
+\end{theorem}
+
+\begin{theorem}[Asymptotic Invisibility of Noncommutativity Under Random Lifts]
+\label{thm:invisibility}
+Fix $\delta > 0$ and an upper bound on the nilpotency class $L$. Along any sequence of nontrivial finite nilpotent groups $G$ of class at most $L$ and generator counts $k \to \infty$ with $s = k - d(A) \ge \delta k$, with high probability (simultaneously for every choice of lifts of the projected generators in $A$):
+\[
+h_G \asymp_{\delta, L} B^{-1}, \qquad \lambda_G \asymp_{\delta, L} B^{-2}.
+\]
+If in addition $B = |A|^{1/k} \to \infty$, then with high probability (again simultaneously for every lift),
+\begin{equation}
+\label{eq:invisibility}
+1 - O_{\delta, L}(B^{-1/2}) \le \frac{h_G}{h_A} \le 1, \qquad
+\lambda_G = \lambda_A.
+\end{equation}
+\end{theorem}
+
+Notice that the scale $B = |A|^{1/k}$ in Theorem~\ref{thm:invisibility} depends only on the size of the abelianization $A$, even when $|G|$ is exponentially larger than $|A|$.
+
+% ==============================================================================
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:cheeger}}{Theorem 1.1}: Vector-Selected Characters}
+\label{sec:cheeger}
+% ==============================================================================
+
+By finite-group representation theory, the right regular representation on $L^2(G)$ decomposes orthogonally into irreducible unitary representations, and the image of $P_A$ is precisely the direct sum of all one-dimensional (abelian) summands. Let $\rho$ be a nonlinear irreducible unitary representation of $G$, and let $j$ be the largest index such that $\rho(G_j) \neq I$. Since $\rho$ is nonlinear and $G_{L+1} = \{1\}$, we have $2 \le j \le L$, and $\rho(G_{j+1}) = \{I\}$, so $\rho(G_j)$ lies in the center of $\rho(G)$. By Schur's lemma, every element of $G_j$ acts under $\rho$ as a scalar multiple of the identity.
+
+We recall by induction on $i \ge 1$ that $G_i / G_{i+1}$ is generated by the cosets of left-nested commutators $[g_1, \dots, g_i]$ with $g_1, \dots, g_i \in \supp(\mu)$, and that the resulting map $G^i \to G_i/G_{i+1}$ factors through a multilinear map $A^i \to G_i/G_{i+1}$. Indeed, for $i = 1$ this is immediate; for $i \ge 2$, the commutator identities $[xy, z] = [x, z]^y [y, z]$ and $[x, yz] = [x, y][x, z]^y$ show that modulo the central subgroup $G_{i+1}$, the bracket $G_{i-1} \times G \to G_i / G_{i+1}$ is a homomorphism in each argument, annihilating $G_i$ in the first slot and $[G, G]$ in the second. Composing with the scalar action of $G_j$ in $\rho$ yields a nontrivial map
+\[
+F : A^j \longrightarrow \Sone, \qquad
+\rho([g_1, \dots, g_j]) = F(g_1, \dots, g_j)\, I,
+\]
+which is a character of $A$ in each coordinate separately (we freely evaluate characters of $A$ on $G$ via $G \to A$). Because $\supp(\mu)$ generates $G$, some tuple $(g_1, \dots, g_j) \in \supp(\mu)^j$ satisfies $F(g_1, \dots, g_j) \neq 1$.
+
+\begin{lemma}[Vector-Selected Quotient Character]
+\label{lem:char_select}
+Let $\rho$ be a nonlinear irreducible unitary representation of $G$ with maximal nontrivial depth $j \in \{2, \dots, L\}$, and let $v$ be a unit vector in the representation space of $\rho$. There exists a nontrivial character $\chi \in \widehat{A}$ such that for every $g \in \supp(\mu)$,
+\begin{equation}
+\label{eq:char_bound}
+|1 - \chi(g)| \le 8 l_{j-1}^2 \|\rho(g)v - v\|^2,
+\end{equation}
+where $l_r = 3\cdot 2^{r-1} - 2$.
+\end{lemma}
+
+\begin{proof}
+Write $d(g) = \|\rho(g)v - v\|$. Among all tuples $(g_1, \dots, g_j) \in \supp(\mu)^j$ with $F(g_1, \dots, g_j) \neq 1$, choose one minimizing $\sum_{r=1}^j d(g_r)^2$. Pick an index $s \in \{1, \dots, j\}$ maximizing $d(g_s)$, freeze all coordinates $g_r$ for $r \neq s$, and define $\chi(g) = F(g_1, \dots, g, \dots, g_j)$ (with $g$ in slot $s$). By multilinearity, $\chi$ is a nontrivial character of $A$ (since $\chi(g_s) \neq 1$). For any $g \in \supp(\mu)$ with $\chi(g) = 1$, \eqref{eq:char_bound} is trivial. If $\chi(g) \neq 1$, replacing $g_s$ by $g$ yields an admissible tuple with $F \neq 1$, so minimality forces $d(g) \ge d(g_s) \ge d(g_r)$ for every $r \neq s$.
+
+We claim that if two unitary operators $U, V$ satisfy $U V = z V U$ for a scalar $z \in \Sone$, then
+\begin{equation}
+\label{eq:unitary_comm}
+|1 - z| \le 8 M^2, \qquad M := \max\{\|(U - I)v\|,\ \|(V - I)v\|\}.
+\end{equation}
+If $M > 1/2$, then $8 M^2 > 2 \ge |1 - z|$ trivially. If $M \le 1/2$, then $\|(VU - I)v\| \le \|(U - I)v\| + \|(V - I)v\| \le 2 M \le 1$, so $2 - 2\RePart\langle VUv, v\rangle = \|(VU - I)v\|^2 \le 1$, giving $|\langle VUv, v\rangle| \ge \RePart\langle VUv, v\rangle \ge 1/2$. On the other hand, expanding $U V - V U = (U - I)(V - I) - (V - I)(U - I)$ and using $\|(U^* - I)v\| = \|(U - I)v\|$ gives
+\[
+|z - 1|\,|\langle V U v, v\rangle|
+= \big|\langle (V - I)v, (U^* - I)v\rangle - \langle (U - I)v, (V^* - I)v\rangle\big|
+\le 2 M^2,
+\]
+whence $|1 - z| \le 4 M^2 \le 8 M^2$, establishing \eqref{eq:unitary_comm}.
+
+Now apply \eqref{eq:unitary_comm} to the modified tuple $(g'_1, \dots, g'_j)$ (equal to $g$ in slot $s$ and $g_r$ in slot $r \neq s$), setting $U = \rho([g'_1, \dots, g'_{j-1}])$ and $V = \rho(g'_j)$. Then $U V U^{-1} V^{-1} = \chi(g) I$, i.e., $U V = \chi(g) V U$. By the word-length recurrence $l_1 = 1$, $l_{r+1} = 2 l_r + 2$ (closed form $l_r = 3\cdot 2^{r-1} - 2$), $[g'_1, \dots, g'_{j-1}]$ is a word of length $l_{j-1}$ in $\{g'_r, (g'_r)^{-1}\}$. Since $d(x y) \le d(x) + d(y)$ and $d(x^{-1}) = d(x)$, we have $\|(U - I)v\| \le l_{j-1} d(g)$ and $\|(V - I)v\| \le d(g) \le l_{j-1} d(g)$ regardless of whether $s < j$ or $s = j$. Substituting into \eqref{eq:unitary_comm} proves \eqref{eq:char_bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cheeger}]
+Let $\chi \in \widehat{A}$ be a nontrivial character of order $q \ge 2$, and write $\chi(g) = e^{2\pi i \theta_g}$ with $\theta_g \in [-1/2, 1/2)$. Pushing the walk to $\Z/q\Z$ via $\chi$ and taking the preimage $S \subset A$ of the interval $\{0, 1, \dots, m - 1\}$ with $m = \lfloor q/2 \rfloor$, we have $\pi(S) = m/q \ge 1/3$ (for every integer $q \ge 2$). A step by $q\theta_g \in \Z$ moves at most $\min(m, q|\theta_g|) \le q|\theta_g|$ elements out of the interval, so $b_A(\1_S) \le \E_g |\theta_g|$. Using $|\sin(\pi x)| \ge 2|x|$ on $[-1/2, 1/2]$, we have $|1 - \chi(g)| = 2|\sin(\pi\theta_g)| \ge 4|\theta_g|$, and hence
+\begin{equation}
+\label{eq:cycle_cheeger}
+h_A \le \Phi_A(S) \le 3\E_g|\theta_g| \le \frac{3}{4}\E_g|1 - \chi(g)|.
+\end{equation}
+Combining \eqref{eq:cycle_cheeger} with Lemma~\ref{lem:char_select} and noting $\E_g d(g)^2 = 2\mathcal{E}_\rho(v)$ (where $\mathcal{E}_\rho(v) = \frac{1}{2}\E_g\|\rho(g)v - v\|^2$) gives
+\[
+h_A \le \frac{3}{4}\cdot 8 l_{j-1}^2 \cdot 2\mathcal{E}_\rho(v) = 12 l_{j-1}^2 \mathcal{E}_\rho(v) \le C_L \mathcal{E}_\rho(v)
+\]
+for every unit vector $v$ in every nonlinear irreducible representation $\rho$. By Plancherel's theorem, summing over all nonlinear irreducible summands and their multiplicity copies proves $\|(I - P_A)f\|_2^2 \le (C_L / h_A)\mathcal{E}_G(f)$. Because the orthogonal decomposition $L^2(G) = \operatorname{im}(P_A) \oplus \ker(P_A)$ reduces the symmetrized Laplacian, every eigenfunction with eigenvalue $< h_A/C_L$ must lie in $\operatorname{im}(P_A)$, so $\lambda_A < h_A/C_L$ forces $\lambda_G = \lambda_A$.
+
+For the Cheeger bound, let $f = \1_S$ with $\pi(S) \le 1/2$, and set $u = P_A f$ (viewed on $A$). Because $[G, G]$ is normal in $G$, $P_A$ commutes with every right translation $R_g$ and is an $L^1$-contraction, so $b_G(f) \ge b_A(u)$. Integrating the level sets $\{u > s\}$ via the layer-cake identity gives the coarea inequality
+\begin{equation}
+\label{eq:coarea}
+b_A(u) = \int_{-\infty}^\infty b_A(\1_{\{u > s\}})\,ds
+\ge h_A \int_{-\infty}^\infty \min\{\pi(u > s), 1 - \pi(u > s)\}\,ds
+= h_A \inf_{t \in \R}\|u - t\|_1,
+\end{equation}
+where the last equality holds by taking $t$ to be a median of $u$. Since $\pi(S) \le 1/2$, $0$ is a median of $f = \1_S$, so $\inf_{t \in \R}\|f - t\|_1 = \pi(S)$. Computing within each fiber of $G \to A$ (where $u$ equals the fiber fraction $p \in [0, 1]$) gives the exact identity
+\begin{equation}
+\label{eq:fiber_l1_l2}
+\|f - u\|_1 = 2\|f - u\|_2^2,
+\end{equation}
+since $p(1-p) + (1-p)p = 2[p(1-p)^2 + (1-p)p^2]$. By the triangle inequality, $\inf_t \|u - t\|_1 \ge \pi(S) - \|f - u\|_1 = \pi(S) - 2\|(I - P_A)f\|_2^2$. Substituting into \eqref{eq:coarea} and using $\mathcal{E}_G(\1_S) = b_G(\1_S)$ yields
+\[
+b_G(f) \ge b_A(u) \ge h_A\big(\pi(S) - 2\|(I - P_A)f\|_2^2\big) \ge h_A \pi(S) - 2 C_L b_G(f),
+\]
+whence $\Phi_G(S) \ge h_A / (1 + 2 C_L)$. Lifting an optimal cut from $A$ to $G$ gives $h_G \le h_A$.
+\end{proof}
+
+% ==============================================================================
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:relaxation}}{Theorem 1.2}: Relaxation Times and the Odd-Prime Counterexample}
+\label{sec:relaxation}
+% ==============================================================================
+
+\subsection{Central-Extension Upper Bound and Dihedral Sharpness}
+
+\begin{proof}[Proof of \eqref{eq:thm2}]
+For $L = 1$, $t_G = t_A$. Suppose $L \ge 2$ and let $H = G/G_L$, which has nilpotency class $L - 1$ and no prime divisor smaller than $p_*$. Every one-dimensional representation of $G$ factors through $H$ and thus has energy at least $\lambda_H$ on unit vectors.
+
+Let $\rho$ be a nonlinear irreducible unitary representation of $G$ of dimension $D \ge 2$. Because $G_L$ is central in $G$, $\rho(G_L)$ acts by scalars, so the conjugation action $\pi_{\mathrm{conj}}(g)(M) = \rho(g) M \rho(g)^*$ on the space $\mathcal{M}_0$ of traceless $D \times D$ matrices (equipped with the Hilbert--Schmidt inner product) factors through $H$. By Schur's lemma, $\mathcal{M}_0$ contains no nonzero $H$-invariant vector (any matrix commuting with $\rho(G)$ is scalar, and tracelessness forces it to vanish). For any unit vector $v \in \mathbb{C}^D$, set $M = v v^* - (1/D)I \in \mathcal{M}_0$. Then $\|M\|_{\HS}^2 = 1 - 1/D$, and for $w = \rho(g)v$,
+\[
+\|\pi_{\mathrm{conj}}(g)(M) - M\|_{\HS}^2 = \|w w^* - v v^*\|_{\HS}^2 = 2\big(1 - |\langle \rho(g)v, v\rangle|^2\big).
+\]
+Applying the spectral gap $\lambda_H$ to the symmetrized Dirichlet form of $\pi_{\mathrm{conj}}$ at $M$ gives
+\begin{align*}
+\lambda_H\left(1 - \frac{1}{D}\right)
+&\le \frac{1}{2}\E_g\|\pi_{\mathrm{conj}}(g)(M) - M\|_{\HS}^2
+= \E_g\big(1 - |\langle \rho(g)v, v\rangle|^2\big) \\
+&\le 2\E_g\big(1 - \RePart\langle \rho(g)v, v\rangle\big)
+= 2\mathcal{E}_\rho(v),
+\end{align*}
+using $1 - |a|^2 \le 1 - (\RePart a)^2 \le 2(1 - \RePart a)$ for $|a| \le 1$ (cf.\ Hadad~\cite[Theorem~1.8]{Hadad10} for average Kazhdan constants). Moreover, $D \ge p_*$: choosing the maximal $j \ge 2$ with $\rho(G_j) \neq I$ as in Section~\ref{sec:cheeger}, some commutator in $G_j$ acts by a nonidentity scalar $\zeta I$; its order $r > 1$ divides $|G|$ (hence $r \ge p_*$) and divides $D$ (since $\det(\zeta I) = \zeta^D = 1$ for any commutator). Therefore $\lambda_G \ge \frac{p_* - 1}{2 p_*}\lambda_H$. Iterating $L - 1$ times down to $A$ yields \eqref{eq:thm2}; lifting quotient eigenfunctions gives $t_G \ge t_A$.
+
+To see that base $4$ is sharp, take the dihedral group $D_{2^{L+1}} = \langle r, s \mid r^{2^L} = s^2 = 1,\ s r s = r^{-1}\rangle$ of order $2^{L+1}$ and nilpotency class $L \ge 2$ (its lower central terms are $G_j = \langle r^{2^{j-1}}\rangle$ for $j \ge 2$), with $\mu(s) = \mu(r s) = 1/2$. The Cayley graph on $G$ is the $2^{L+1}$-cycle, whereas on $A \cong (\Z/2\Z)^2$ it is the $4$-cycle ($\lambda_A = 1$, $h_A = 1/2$). Hence
+\[
+\frac{t_G}{t_A} = \frac{1}{1 - \cos(2\pi / 2^{L+1})} \sim \frac{2}{\pi^2}\,4^L,
+\qquad \frac{h_A}{h_G} = 2^{L - 1},
+\]
+recovering~\cite[Example~3.1]{HHS26} and establishing the lower bound $R_L \ge 2^{L-1}$ for worst-case Cheeger distortion.
+\end{proof}
+
+\subsection{The Heisenberg Counterexample at Every Odd Prime}
+
+\begin{proof}[Proof of \eqref{eq:heisenberg_ratio}]
+Let $p \ge 3$ be an odd prime, and let $G = H_p$ be the Heisenberg group on $\F_p^3$ with multiplication
+\[
+(x, y, z)(a, b, c) = (x + a,\ y + b,\ z + c + x b).
+\]
+Then $[G, G] = Z(G) = \{(0, 0, z) : z \in \F_p\}$, so $G$ has nilpotency class $L = 2$, $p_* = p$, and $A = \F_p^2$. Let $\mu$ draw with probability $1/2$ a uniform element of the $x$-axis subgroup $X = \{(a, 0, 0)\}$ and with probability $1/2$ a uniform element of the $y$-axis subgroup $Y = \{(0, b, 0)\}$ (this is the finite Heisenberg spectrum computed in~\cite[\S2]{CCKW22}, crediting~\cite[\S4.1]{EJZ10} for the representation angle, recast in the normalization of~\cite{HHS26}).
+
+Let $P$ and $Q$ be the right-averaging operators for $X$ and $Y$; both are orthogonal projections on $L^2(G)$, and the transition operator is $(P + Q)/2$. On $A = \F_p^2$, the projected walk resamples one coordinate uniformly, so its nontrivial eigenvalues are $1/2$ and $0$, giving $\lambda_A = 1/2$.
+
+On $G$, right $X$-cosets are indexed by $(y, z) \in \F_p^2$ and right $Y$-cosets are indexed by $(x, w) \in \F_p^2$, where $w = z - x y$ is invariant under right multiplication by $(0, b, 0)$. The normalized indicator bases of $\operatorname{im}(P)$ and $\operatorname{im}(Q)$ have $p^2 \times p^2$ cross Gram matrix
+\[
+K_{(y,z),(x,w)} = \frac{1}{p}\1_{\{z = x y + w\}}.
+\]
+For two rows $(y, z)$ and $(y', z')$, if $y \neq y'$ there is a unique solution $(x, w)$ to $z - xy = z' - xy'$, whereas if $y = y'$ and $z \neq z'$ there is none. Writing $J_m$ for the $m \times m$ all-ones matrix,
+\[
+K K^* = \frac{1}{p}I_{p^2} + \frac{1}{p^2}(J_{p^2} - I_p \otimes J_p).
+\]
+On the constant vector, on mean-zero functions of $y$ alone, and on functions of mean zero within every $y$-block, $K K^*$ acts by eigenvalues $1$, $0$, and $1/p$, respectively. Thus the singular values of $K$ are $1$ (multiplicity $1$), $p^{-1/2}$ (multiplicity $p^2 - p$), and $0$ (multiplicity $p - 1$).
+
+Stacking the two column isometries of normalized coset indicators horizontally into a $p^3 \times 2p^2$ matrix $M$, we have $M M^* = P + Q$ while $M^* M = \begin{pmatrix} I & K \\ K^* & I \end{pmatrix}$ has eigenvalues $1 \pm \sigma$ for each singular value $\sigma$ of $K$. Since $M M^*$ and $M^* M$ share the same nonzero spectrum, the largest nontrivial eigenvalue of $(P + Q)/2$ is $\frac{1}{2}(1 + p^{-1/2})$, whence
+\[
+\lambda_G = \frac{1}{2}\big(1 - p^{-1/2}\big), \qquad
+\frac{t_G}{t_A} = \frac{\lambda_A}{\lambda_G} = \frac{1}{1 - p^{-1/2}}.
+\]
+Because $\mu$ puts mass $1/p$ at the identity, removing the holding probability and renormalizing by $p/(p-1)$ yields the symmetric uniform walk on the $2(p-1)$ nonidentity axis elements, scaling $\lambda_G$ and $\lambda_A$ by the same factor and preserving the exact ratio \eqref{eq:heisenberg_ratio}.
+
+For every integer $p \ge 3$, $p^{3/2} > 2p - 1$ (for $p = 3$, $3\sqrt{3} = \sqrt{27} > 5$; for $p \ge 4$, $p^{3/2} - 2p + 1 = p(\sqrt{p} - 2) + 1 \ge 1$). Rearranging $(p - 1)^2 > p^2 - p^{3/2}$ yields
+\[
+1 - p^{-1/2} < \left(1 - \frac{1}{p}\right)^2 \iff \frac{1}{1 - p^{-1/2}} > \left(\frac{p}{p - 1}\right)^2,
+\]
+refuting the class-$2$ bound $(p_*/(p_*-1))^2$ of~\cite[Conjecture~2]{HHS26} for every odd prime $p_*$ (and showing $t_G/t_A = 1 + p_*^{-1/2} + O(p_*^{-1})$, contradicting $1 + O(L/p_*)$). Note that in the notation of~\cite{HHS26}, the loopless walk has support size $m = 2(p-1)$, $\mu_* = 1/m$, and $|A| = p^2$, whereas the right side of the degree condition (DC) in~\cite[Theorem~2.3]{HHS26} is at most $(\log p)/5$, so the counterexample lies outside (DC) as required.
+\end{proof}
+
+% ==============================================================================
+\section{Simultaneous Isoperimetric Profile for Random Abelian Cayley Graphs}
+\label{sec:profile}
+% ==============================================================================
+
+\subsection{A Deterministic Phase Test for All Cut Sizes}
+
+Fix a tuple $(z_1, \dots, z_k) \in A^k$ with equal weights $1/k$. For each character $\chi \in \widehat{A}$, let $\theta_i(\chi) \in [-1/2, 1/2)$ satisfy $\chi(z_i) = e^{2\pi i \theta_i(\chi)}$. For $x \ge 0$ and $R \ge 1$, define
+\[
+\psi(x) = \min(x^2, \sqrt{x}), \qquad
+L_R(\chi) = \frac{1}{k}\sum_{i=1}^k \psi(R|\theta_i(\chi)|).
+\]
+
+\begin{lemma}[Deterministic Profile Bound from $L_B$]
+\label{lem:det_profile}
+Suppose $0 < a \le 1$ and $L_B(\chi) \ge a$ for every nontrivial character $\chi \in \widehat{A} \setminus \{1\}$. Then there is an absolute constant $c > 0$ such that
+\[
+h_A(m) \ge c a m^{-1/k} \qquad \text{for every integer } 1 \le m \le n/2.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S \subset A$ satisfy $1 \le |S| \le n/2$, and write $\alpha = |S|/n \in (0, 1/2]$. Define a probability measure $\nu$ on $\widehat{A}$ by $\nu(\chi) = |\widehat{\1_S}(\chi)|^2/\alpha$ (using $\widehat{f}(\chi) = \E_x[f(x)\overline{\chi(x)}]$). By Parseval, $\sum_\chi \nu(\chi) = 1$, $\nu(1) = \alpha \le 1/2$, and $\nu(\chi) \le \alpha$ for all $\chi$.
+
+Sample $\chi \sim \nu$ and $i \sim \operatorname{Unif}\{1, \dots, k\}$ independently. For any integer $T \ge 2$, we claim
+\begin{equation}
+\label{eq:tail_phase}
+\Prob_{\nu, i}\!\left(|\theta_i(\chi)| \ge \frac{1}{T}\right) \le (T - 1)\Phi_A(S).
+\end{equation}
+Indeed, for $|\theta| \in [1/T, 1/2]$, summing the geometric series gives
+\[
+\frac{1}{T}\sum_{t=0}^{T-1}|1 - e^{2\pi i t\theta}|^2
+= 2 - \frac{2}{T}\RePart\!\left(\frac{1 - e^{2\pi i T\theta}}{1 - e^{2\pi i\theta}}\right)
+\ge 2 - \frac{2}{T|\sin(\pi\theta)|}
+\ge 2 - \frac{1}{T|\theta|} \ge 1,
+\]
+using $|\sin(\pi\theta)| \ge 2|\theta|$. Conversely, by Parseval and the $L^1$ triangle inequality for translated indicators, $\E_{\nu, i}[|1 - e^{2\pi i t\theta_i}|^2] = \alpha^{-1}\E_i[\|R_{t z_i}\1_S - \1_S\|_1] \le t\alpha^{-1}\E_i[\|R_{z_i}\1_S - \1_S\|_1] = 2 t \Phi_A(S)$. Averaging over $0 \le t \le T - 1$ yields $(T - 1)\Phi_A(S)$ and proves \eqref{eq:tail_phase}.
+
+For any $0 < u \le 1/2$, choosing $T = \lceil 1/u \rceil \ge 2$ satisfies $1/T \le u$ and $T - 1 < 1/u$, so $\Prob_{\nu, i}(|\theta_i| \ge u) \le \Phi_A(S)/u$ (and this vanishes for $u > 1/2$). Hence for every $R \ge 1$,
+\begin{equation}
+\label{eq:ER_bound}
+\E_\nu[L_R(\chi)] = \int_0^\infty \psi'(t)\,\Prob_{\nu, i}(R|\theta_i| \ge t)\,dt
+\le R\Phi_A(S)\int_0^\infty \frac{\psi'(t)}{t}\,dt
+= 3 R \Phi_A(S),
+\end{equation}
+since $\int_0^1 2\,dt + \int_1^\infty \frac{1}{2}t^{-3/2}\,dt = 2 + 1 = 3$.
+
+Now set $R = |S|^{1/k} \ge 1$ and $D = B/R = \alpha^{-1/k} > 1$. Fix a large absolute cutoff $D_0 \ge 2$ and small $b \in (0, 1/8]$ chosen below.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item If $D \le D_0$: since $\psi(x/D) \ge D^{-2}\psi(x)$ for all $x \ge 0$ and $D \ge 1$, we have $L_R(\chi) \ge D_0^{-2} L_B(\chi) \ge D_0^{-2} a$ for all $\chi \neq 1$. As $\nu(\widehat{A} \setminus \{1\}) = 1 - \alpha \ge 1/2$, \eqref{eq:ER_bound} gives $\Phi_A(S) \ge (6 D_0^2)^{-1} a R^{-1}$.
+\item If $D > D_0$: we show that at most $D^k/2$ characters (including the trivial character $\chi = 1$) satisfy $L_R(\chi) \le b a$. Since each character carries mass $\nu(\chi) \le \alpha = D^{-k}$, this leaves mass at least $1/2$ on $\{L_R > b a\}$, so \eqref{eq:ER_bound} gives $\Phi_A(S) \ge (b/6) a R^{-1}$.
+
+To bound the count, lift each character to its centered phase vector $\theta(\chi) \in [-1/2, 1/2)^k \subset \R^k$, equipped with $|x|_\av = (k^{-1}\sum_{i=1}^k x_i^2)^{1/2}$. For any two distinct characters $\chi_1 \neq \chi_2$, $|\theta_i(\chi_1 \chi_2^{-1})| = \operatorname{dist}(\theta_i(\chi_1) - \theta_i(\chi_2), \Z) \le |\theta_i(\chi_1) - \theta_i(\chi_2)|$, and $\psi(t) \le t^2$ gives
+\[
+a \le L_B(\chi_1 \chi_2^{-1}) \le B^2 |\theta(\chi_1) - \theta(\chi_2)|_\av^2
+\implies |\theta(\chi_1) - \theta(\chi_2)|_\av \ge \frac{\sqrt{a}}{B}.
+\]
+The $|\cdot|_\av$-balls of radius $r_0 = \sqrt{a}/(3B)$ around the lifted characters with $L_R \le b a$ are therefore pairwise disjoint; each contains the cube $[-r_0, r_0]^k$ of volume $(2\sqrt{a}/(3B))^k$. For all $x, y \ge 0$, $\psi(x + y) \le 4(\psi(x) + \psi(y))$ (assuming $x \ge y$, $\psi(2x) \le 4\psi(x)$ directly on $[0, 1/2]$, $[1/2, 1]$, and $[1, \infty)$). Thus every point $x + z$ in such a ball satisfies
+\[
+\frac{1}{k}\sum_{i=1}^k \psi(R|x_i + z_i|)
+\le 4 b a + 4 R^2 |z|_\av^2
+\le 4 b a + \frac{4 a}{9 D^2} =: u.
+\]
+Because $a \le 1$, $b \le 1/8$, and $D > 2$, we have $u \le 1$. Integrating the majorant $\exp(k - u^{-1}\sum_{i=1}^k \psi(R|y_i|))$ over $\R^k$ and splitting $\int_{\R} e^{-\psi(|t|)/u}\,dt$ at $|t| = 1$ gives a bound $\le C' \sqrt{u}$ per coordinate, so the volume of the union is at most $(e C' \sqrt{u}/R)^k$. Dividing by the cube volume $(2\sqrt{a}/(3B))^k$ bounds the character count by $[C'' D(\sqrt{b} + 1/D)]^k$. Choosing $b$ small enough that $C''\sqrt{b} \le 1/4$ and $D_0$ large enough that $C''/D_0 \le 1/4$ makes the count at most $(D/2)^k \le D^k/2$ for every $k \ge 1$.
+\end{itemize}
+Combining both ranges proves Lemma~\ref{lem:det_profile}.
+\end{proof}
+
+\begin{remark}[Deterministic upper bound in \eqref{eq:profile}]
+For \emph{every} tuple $(z_1, \dots, z_k) \in A^k$ and every $1 \le m \le n/2$, put $l = \lfloor m^{1/k} \rfloor \ge 1$, push the uniform law on $\{0, \dots, l-1\}^k$ into $A$ via $x \mapsto \sum_i x_i z_i$, and let $f$ be its density relative to $\pi$. Then $|\supp f| \le l^k \le m$, and translating by any $z_i$ shifts the box along one coordinate, incurring total variation at most $1/l$, so $\|R_{z_i} f - f\|_1 \le 2/l$ and $b_A(f) \le 1/l$. Integrating the level sets $\{f > s\}$ (all of size $\le m$) yields a nonempty cut of size at most $m$ and conductance at most $1/l \le 2 m^{-1/k}$. In particular, for $k \ge 2$ and $n \ge 2$, $n/\lfloor n/2 \rfloor \le 3 < 4 \le 2^k$ gives $h_A \le 2\lfloor n/2 \rfloor^{-1/k} \le 4/B$.
+\end{remark}
+
+\subsection{Random Character Counting and Sharpness on \texorpdfstring{$\F_q^{k-s}$}{Fq\^{}(k-s)}}
+
+\begin{lemma}[High-Probability Phase Floor]
+\label{lem:char_count}
+If $s = k - d(A) \to \infty$, then with high probability every nontrivial character $\chi \in \widehat{A} \setminus \{1\}$ satisfies $L_B(\chi) \ge c w$ for an absolute constant $c > 0$.
+\end{lemma}
+
+\begin{proof}
+Fix a sufficiently large absolute constant $K \ge 2$. For any character $\chi$ of exact order $q \ge 2$, the phases $\theta_1(\chi), \dots, \theta_k(\chi)$ are i.i.d.\ uniform on the centered grid of spacing $1/q$ in $[-1/2, 1/2)$. By the cyclic-factor decomposition of $A$, at most $|A/qA| \le q^{d(A)} = q^{k-s}$ characters have order dividing $q$ (and there are $n = B^k$ characters in total).
+
+\emph{Large orders ($q > 2B$).} Comparing the decreasing sum over nonzero grid points with its integral gives
+\[
+\E e^{-\psi(K B|\theta_i|)}
+\le \frac{1}{q} + \frac{2}{K B}\int_0^\infty e^{-\psi(x)}\,dx
+\le \frac{1}{2B} + \frac{1}{10 B} = \frac{3}{5B}
+\]
+for $K$ sufficiently large. By Markov's inequality and a union bound over all $B^k$ characters, the probability that some character of order $q > 2B$ has $L_{KB}(\chi) \le 1/4$ is at most $B^k(e^{1/4}\cdot \frac{3}{5B})^k = (3 e^{1/4}/5)^k = o(1)$ (as $3 e^{1/4}/5 < 0.78$).
+
+\emph{Small orders ($2 \le q \le 2B$).} Put $r = q/(2B) \in (0, 1]$, $v = \log(e/\eta) \ge 1$, and $\lambda = v r^{1/4}$. For every nonzero grid point $|\theta_i| = j/q$ ($j \ge 1$), we have $K B|\theta_i| = (K/(2r))j \ge 1$, so $\psi(K B|\theta_i|) = \sqrt{K/(2r)}\sqrt{j}$ and $\lambda\psi(K B|\theta_i|) = \sqrt{K/2}\, v r^{-1/4}\sqrt{j}$. Since $v \ge 1$ and $r^{-1/4} \ge 1 + \frac{1}{4}\log(1/r)$, we have $v r^{-1/4} \ge v + \frac{1}{4}\log(1/r)$. For any fixed small $\xi > 0$, taking $K$ large enough yields
+\[
+\E e^{-\lambda\psi(K B|\theta_i|)}
+\le \frac{1}{q}\left(1 + 2\sum_{j \ge 1} e^{-\sqrt{K/2}\,v r^{-1/4}\sqrt{j}}\right)
+\le \frac{1}{q}(1 + \xi \eta r^2),
+\]
+using $\sum_{j \ge 1} e^{-t\sqrt{j}} \le C e^{-t/2}$ for $t \ge 1$ and $e^{-8 v - 2\log(1/r)} = (\eta/e)^8 r^2 \le \xi \eta r^2$. Furthermore, $\eta \le (s/k)\log(2B) = (s/k)(\log q + \log(1/r))$, so
+\[
+\eta r^{1/4} \le \frac{s}{k}\big(r^{1/4}\log q + r^{1/4}\log(1/r)\big) \le C_0 \frac{s}{k}\log q
+\]
+for an absolute $C_0$ (as $r^{1/4}\log(1/r) \le 4/e$ and $\log q \ge \log 2$). Combining the exponential Markov bound with the count $q^{k-s}$ shows that the probability some character of order $q$ has $L_{KB}(\chi) \le b\eta/v$ is at most
+\[
+q^{k-s} e^{k b \eta r^{1/4}} q^{-k}(1 + \xi \eta r^2)^k
+\le q^{-s}\exp\!\big(k(b\eta r^{1/4} + \xi\eta r^2)\big)
+\le q^{-s/2}
+\]
+for small absolute $b, \xi > 0$ (since $r^2 \le r^{1/4}$). Summing over $q \ge 2$ gives $\sum_{q \ge 2} q^{-s/2} = o(1)$ as $s \to \infty$.
+
+Finally, the probability that some nontrivial character vanishes on all $k$ generators is at most $\sum_{q \ge 2} q^{k-s} q^{-k} = \sum_{q \ge 2} q^{-s} = o(1)$. On the complementary event, every character of order $2 \le q \le 2B$ has at least one nonzero entry with $K B|\theta_i| \ge 1$, giving $L_{KB}(\chi) \ge 1/k$. Since $L_B \ge K^{-2} L_{KB}$, this establishes $L_B(\chi) \ge c w$ simultaneously for all $\chi \neq 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+Lemmas~\ref{lem:det_profile} and~\ref{lem:char_count} together with the preceding remark prove \eqref{eq:profile}. For a nilpotent group $G$ of bounded class $L$ with abelianization $A$, any lifts of a generating tuple of $A$ generate $G$: if $H \le G$ satisfies $G = H G_2$, then inductively $G_j = [G_{j-1}, G] \subseteq H G_{j+1}$ by the multilinear commutator generators of Section~\ref{sec:cheeger}, forcing $H = G$. Thus Theorem~\ref{thm:cheeger} applies to every lift, giving $h_G \gtrsim_L w/B$ and $h_G \le h_A \le 4/B$.
+
+\emph{Sharpness on $\F_q^{k-s}$.} Let $A = \F_q^{k-s}$ for a prime $q$ with $1 \le k - s$ and $s \to \infty$, and put $u = (s/k)\log q$, so $B = q e^{-u}$. We verify $\eta \asymp \min(1, u)$: if $s/k < 1/2$, then $q^{1/2} < 2B \le q^2$ gives $\frac{1}{2}\log q \le \log(2B) \le 2\log q$; if $s/k \ge 1/2$, both $\min(1, u)$ and $\eta$ lie in $[\frac{1}{2}\log 2, 1]$. When $u$ is bounded below by a fixed small constant $u_0 > 0$, the deterministic upper bound $h_A \le 4/B$ already matches $w/B$.
+
+Suppose $u \le u_0$ (choosing $u_0 \le 1/(25 e)$) and set $t = \lceil 4 k u / \log(e/u) \rceil$. Because $k u = s\log q \to \infty$, eventually $1/k \le u$, so $t/k \le 4u/\log(e/u) + 1/k \le 5u \le 1/2$ and $\log(k/t) \ge \log(1/(5u)) = \log(e/u) - \log(5e) \ge \frac{1}{2}\log(e/u)$, whence
+\[
+\binom{k}{t} \ge \left(\frac{k}{t}\right)^t \ge \exp\!\left(t \cdot \frac{1}{2}\log(e/u)\right) \ge e^{2 k u} = q^{2 s}.
+\]
+With probability $1 - o(1)$, the $k$ uniform vectors span $A = \F_q^{k-s}$. Conditional on spanning, the evaluations $(\phi(z_1), \dots, \phi(z_k)) \in \F_q^k$ of all linear functionals $\phi \in A^*$ form a uniformly random $(k - s)$-dimensional subspace $W \subset \F_q^k$ (by invariance under $\mathrm{GL}_k(\F_q)$). Each nonzero vector $v \in \F_q^k$ lies in $W$ with probability $p_1 = (q^{k-s} - 1)/(q^k - 1) \ge q^{-s}/2$, and for any two linearly independent vectors $v_1, v_2$, $\Prob(v_2 \in W \mid v_1 \in W) = (q^{k-s} - q)/(q^k - q) < p_1$, so their inclusion indicators have nonpositive covariance. Any two distinct binary vectors in $\{0, 1\}^k$ of weight $t \ge 1$ are linearly independent over $\F_q$ (a nonzero scalar multiple keeping entries in $\{0, 1\}$ must be $1$). Hence the count $N$ of weight-$t$ binary vectors in $W$ has mean $\E N \ge \binom{k}{t} q^{-s}/2 \ge q^s/2 \to \infty$ and $\Var(N) \le \E N$, so $\Prob(N \ge 1) \to 1$ by Chebyshev. For a functional $\phi$ realizing such a weight-$t$ binary vector, the preimage of $\{0, \dots, \lfloor q/2\rfloor - 1\} \subset \F_q$ has conductance at most $3 t/(k q) \le C w / B$ (both when $t = 1$, where $1/(kq) \le C(1/k)/B \le C w/B$, and when $t \ge 2$, where $t/(kq) \le 8 u/(q\log(e/u)) \le C w/B$).
+
+\emph{Counterexample to~\cite[\S8, Conjecture~2]{HOT23}.} Take $q = 2$ and $k = d + \lceil\sqrt{d}\rceil$ on $A = \F_2^d$. A hyperplane containing the first $d - 1$ generators has conductance at most $(k - d + 1)/k \to 0$, whereas $B^{-1} = 2^{-d/k} \to 1/2$, while the probability of failing to span (disconnectedness) is at most $2^{d - k} = 2^{-\lceil\sqrt{d}\rceil} \to 0$. Moreover, on $\F_2^d$, $h_A = \lambda_A/2$ identically (a gap-minimizing character defines a hyperplane of conductance $\lambda_A/2$, and $\lambda_A \le 2 h_A$), so any universal relation $h_A \asymp \sqrt{\lambda_A}$ also fails on these connected Cayley graphs.
+\end{proof}
+
+% ==============================================================================
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:invisibility}}{Theorem 1.4}: Fiber Energy and Asymptotic Invisibility}
+\label{sec:invisibility}
+% ==============================================================================
+
+Assume $s = k - d(A) \ge \delta k$ for fixed $\delta > 0$, and fix an upper bound on the nilpotency class $L$. Throughout this section, implicit constants may depend only on $\delta$ and $L$.
+
+\begin{lemma}[High-Probability Subgroup Avoidance and $L^{1/4}$ Phase Floor]
+\label{lem:good_tuple}
+With high probability, the projected tuple $(z_1, \dots, z_k) \in A^k$ satisfies both:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item every proper subgroup of $A$ misses at least $\rho k$ indices of the tuple, for a constant $\rho = \rho(\delta) > 0$;
+\item with $p = 1/4$, every nontrivial character $\chi \in \widehat{A} \setminus \{1\}$ obeys
+\begin{equation}
+\label{eq:lp_floor}
+\frac{1}{k}\sum_{i=1}^k |\theta_i(\chi)|^p \ge c B^{-p}
+\end{equation}
+for a constant $c = c(\delta) > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every proper subgroup is annihilated by some nontrivial character $\chi$. For a fixed character of order $q \ge 2$, the probability that it is nonzero on at most $\rho k$ indices ($\rho < 1/2$) is at most $\sum_{j \le \rho k} \binom{k}{j} q^{-(k - j)} \le \exp(k H(\rho)) q^{-(1 - \rho)k}$, where $H(\rho) = -\rho\log\rho - (1-\rho)\log(1-\rho)$. Multiplying by the character count $q^{d(A)} \le q^{(1-\delta)k}$ and choosing $\rho > 0$ so small that $\rho \le \delta/4$ and $H(\rho) \le (\delta/4)\log 2$ bounds the failure probability at order $q$ by $q^{-\delta k / 2}$, whose sum over $q \ge 2$ is $o(1)$.
+
+On this event, every character of order $2 \le q \le 2B$ has at least $\rho k$ indices with $|\theta_i| \ge 1/q \ge 1/(2B)$, giving \eqref{eq:lp_floor} with $c = \rho 2^{-p}$. For $q > 2B$, repeat the large-order step of Lemma~\ref{lem:char_count} with $\psi(x)$ replaced by $x^p$: since $\int_0^\infty e^{-x^{1/4}}\,dx = \Gamma(5) = 24 < \infty$, taking $K = 480$ gives $\E e^{-(K B|\theta_i|)^p} \le 3/(5B)$, and the union bound $(3 e^{1/4}/5)^k = o(1)$ establishes \eqref{eq:lp_floor} for all $q > 2B$.
+\end{proof}
+
+Now fix a tuple $(z_1, \dots, z_k) \in A^k$ satisfying Lemma~\ref{lem:good_tuple} and \eqref{eq:profile}, and choose \emph{arbitrary} lifts $g_1, \dots, g_k \in G$. For $2 \le j \le L$, let $P_j$ denote orthogonal projection onto functions constant on cosets of $G_{j+1}$, and set $P_1 = P_A$. For an indicator $f = \1_S$, write $V_j = \|(P_j - P_{j-1})f\|_2^2$. The orthogonal layer $\operatorname{im}(P_j - P_{j-1})$ decomposes into irreducible representations of exact depth $j$ (killing $G_{j+1}$ and acting nontrivially on $G_j$).
+
+If $V_j > 0$, sample an irreducible summand (with multiplicity copy) in this layer with probability equal to its squared component norm divided by $V_j$, and independently draw $j$ generator indices $i_1, \dots, i_j \in \{1, \dots, k\}$ uniformly with replacement. Let $X \in [0, 1/2]$ be the absolute centered phase of the scalar commutator $F(z_{i_1}, \dots, z_{i_j}) \in \Sone$ from Section~\ref{sec:cheeger}. We claim
+\begin{equation}
+\label{eq:EXp}
+\E[X^p] \ge \rho^{j - 1} c B^{-p}.
+\end{equation}
+Indeed, conditional on the chosen summand, $F : A^j \to \Sone$ is nontrivial and multilinear. For each slot $r = 1, \dots, j-1$ in turn, assuming the first $r - 1$ choices leave a nontrivial multilinear section, the set of elements in $A$ annihilating that section is a proper subgroup of $A$, which $z_{i_r}$ avoids with probability at least $\rho$. Surviving all $j - 1$ slots (probability $\ge \rho^{j-1}$) leaves a nontrivial character of $A$ in the final slot, where \eqref{eq:lp_floor} gives $\E_{i_j}[X^p] \ge c B^{-p}$. This proves \eqref{eq:EXp} simultaneously for every lift.
+
+\begin{lemma}[Indicator Fiber-Energy Bound]
+\label{lem:fiber_energy}
+On the event of Lemma~\ref{lem:good_tuple}, simultaneously for every lift of $(z_1, \dots, z_k)$ and every indicator $f = \1_S$ on $G$,
+\begin{equation}
+\label{eq:fiber_bound}
+\|f - P_A f\|_2^2 \le C \sqrt{B}\, b_G(f),
+\end{equation}
+where $C = C(\delta, L) > 0$.
+\end{lemma}
+
+\begin{proof}
+Fix a layer $2 \le j \le L$ with $V_j > 0$, and let $T \ge 2$ be an integer. Sample $m$ uniformly from $\{0, 1, \dots, T^2 - 1\}$ independently of $(i_1, \dots, i_j)$, and write $m = a T + b$ with $a, b \in \{0, \dots, T-1\}$. Form the group element
+\[
+W = [g_{i_1}^a, g_{i_2}^T, g_{i_3}, \dots, g_{i_j}] \cdot [g_{i_1}^b, g_{i_2}, g_{i_3}, \dots, g_{i_j}].
+\]
+Because the left-nested length-$j$ commutator modulo $G_{j+1}$ is multilinear and central, in \emph{every} depth-$j$ representation $\rho$ we have $\rho(W) = F(z_{i_1}, \dots, z_{i_j})^{aT + b} I = F(z_{i_1}, \dots, z_{i_j})^m I$. As an uncancelled word in the generators $g_{i_r}^{\pm 1}$, each commutator has length at most $l_j T$ (since each of the $l_j = 3\cdot 2^{j-1} - 2$ occurrences of arguments in a length-$j$ left-nested commutator is raised to a power at most $T$), so $W$ has total word length $M(a, b) \le 2 l_j T$.
+
+On the lower-bound side, orthogonality of layers and the geometric-series bound from \eqref{eq:tail_phase} (with $T^2 \ge 4$ in place of $T$) give
+\[
+\E_{m, i_1, \dots, i_j}\!\left[\|R_W f - f\|_2^2\right]
+\ge \E_{m, i_1, \dots, i_j}\!\left[\|(P_j - P_{j-1})(R_W f - f)\|_2^2\right]
+\ge V_j\,\Prob(X \ge T^{-2}).
+\]
+On the upper-bound side, because $f = \1_S$ is an indicator, $\|R_W f - f\|_2^2 = \|R_W f - f\|_1$. Expanding $W = s_1 s_2 \cdots s_{M(a,b)}$ without cancellation and using that every prefix acts isometrically on $L^1(G)$ yields $\|R_W f - f\|_1 \le \sum_{r=1}^{M(a,b)} \|R_{s_r} f - f\|_1$. Conditional on $(a, b)$, each individual letter $s_r$ has the marginal law of a uniformly chosen generator $g_i^{\pm 1}$ (even though indices repeat across the word), so by linearity of expectation,
+\[
+\E\big[\|R_W f - f\|_1\big] \le 2 l_j T \cdot 2 b_G(f) = 4 l_j T\, b_G(f).
+\]
+Setting $T = \lceil u^{-1/2} \rceil \ge 2$ for any $0 < u \le 1/2$ gives
+\[
+\Prob(X \ge u) \le \Prob(X \ge T^{-2}) \le \min\!\left\{1,\ \frac{C_j b_G(f)}{V_j} u^{-1/2}\right\}.
+\]
+Let $M_j = C_j b_G(f) / V_j$. Integrating $\E[X^p] = \int_0^{1/2} p u^{p-1}\Prob(X \ge u)\,du$ with $p = 1/4$ (splitting at $u_0 = M_j^2$ when $M_j^2 \le 1/2$, and using $X \le 1/2$ when $M_j^2 > 1/2$) gives $\E[X^p] \le 2 M_j^{2p} = 2\sqrt{C_j b_G(f)/V_j}$. Comparing with \eqref{eq:EXp} yields $V_j \le C'\sqrt{B}\,b_G(f)$. Summing over the at most $L - 1$ layers proves \eqref{eq:fiber_bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:invisibility}]
+Since $s \ge \delta k$, we have $\eta \ge \min(1, \delta\log 2)$ and $w \asymp_\delta 1$, so Theorem~\ref{thm:profile} yields $h_A \asymp_\delta B^{-1}$ with high probability. By Theorem~\ref{thm:cheeger}, $h_G \asymp_{\delta, L} B^{-1}$ simultaneously for all lifts.
+
+For the spectral gap on $A$, Lemma~\ref{lem:good_tuple} and the power-mean inequality give, for every nontrivial character $\chi \in \widehat{A} \setminus \{1\}$,
+\[
+\E_i\big[1 - \cos(2\pi\theta_i(\chi))\big] \ge 8\E_i[|\theta_i(\chi)|^2]
+\ge 8\big(\E_i[|\theta_i(\chi)|^{1/4}]\big)^8 \ge c_\delta B^{-2},
+\]
+so $\lambda_A \ge c_\delta B^{-2}$. Conversely, if $B > 2$, then $\lceil B/2 \rceil < B$ (check $2 < B \le 4 \Rightarrow \lceil B/2\rceil = 2 < B$, and $B > 4 \Rightarrow \lceil B/2\rceil < B/2 + 1 < B$), so partitioning $[0, 1)^k$ into $\lceil B/2 \rceil^k < B^k = n$ equal cubes of side length $\le 2/B$ places two distinct characters in the same cube; their quotient has $|\theta_i| \le 2/B$ for all $i$ and energy at most $2\pi^2(2/B)^2 = 8\pi^2/B^2$. For $B \le 2$, $\lambda_A \le 2 \le 8/B^2$ trivially. Thus $\lambda_A \asymp_\delta B^{-2}$, and Theorem~\ref{thm:relaxation} yields $\lambda_G \asymp_{\delta, L} B^{-2}$ simultaneously for all lifts.
+
+Now suppose $B \to \infty$. If $L = 1$, then $h_G = h_A$ and $\lambda_G = \lambda_A$ identically. For $2 \le L \le L_0$, combining the coarea step \eqref{eq:coarea}--\eqref{eq:fiber_l1_l2} with Lemma~\ref{lem:fiber_energy} yields, for every indicator $f = \1_S$ with $\pi(S) \le 1/2$,
+\[
+b_G(f) \ge h_A\big(\pi(S) - 2\|f - P_A f\|_2^2\big) \ge h_A\pi(S) - 2 C\sqrt{B}\,h_A\, b_G(f),
+\]
+whence
+\[
+\frac{h_A}{1 + 2 C\sqrt{B}\,h_A} \le h_G \le h_A.
+\]
+Since $h_A \asymp_\delta B^{-1}$, we have $\sqrt{B}\,h_A = O_\delta(B^{-1/2})$, proving the first relation in \eqref{eq:invisibility}. In addition, any cut $S$ of conductance $O(1/B)$ satisfies $\|\1_S - \round(P_A \1_S)\|_1 \le 2\|\1_S - P_A \1_S\|_1 = 4\|\1_S - P_A \1_S\|_2^2 \le O_{\delta, L}(B^{-1/2})\pi(S)$, so near-optimal cuts are close to unions of $A$-fibers. Finally, since $\lambda_A \le 8\pi^2/B^2$ while $h_A/C_L \ge c_{\delta, L}/B$, for all sufficiently large $B$ we have $\lambda_A < h_A/C_L$, so Theorem~\ref{thm:cheeger} forces $\lambda_G = \lambda_A$ identically for every lift.
+\end{proof}
+
+% ==============================================================================
+\section{Scope, Comparison with Recent Work, and Exact Verification}
+\label{sec:scope}
+% ==============================================================================
+
+\subsection{Comparison with Prior Work and Open Frontier}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+\item \emph{The $R_L = \Theta(2^L)$ frontier.} Define $R_L$ as the supremum of $h_A / h_G$ over all finite nilpotent groups of class at most $L$ and all generating probability measures $\mu$. Theorem~\ref{thm:cheeger} and the dihedral family $D_{2^{L+1}}$ establish $2^{L-1} \le R_L \le 1 + 24(3\cdot 2^{L-2} - 2)^2 = O(4^L)$. On $D_{2^{L+1}}$, the lowest nonabelian cosine eigenfunction shows that the $L^2$ spectral inequality $\|(I - P_A)f\|_2^2 \le (C_L/h_A)\mathcal{E}_G(f)$ cannot improve below base $4$; lowering $R_L$ from $O(4^L)$ to $\Theta(2^L)$ therefore requires a direct indicator-$L^1$ transfer bypassing the $L^2$ spectral bound, which remains open.
+\item \emph{Comparison with Hermon--Huang--Salez~\cite{HHS26} and Hermon--Olesker-Taylor~\cite{HOT26}.} Hermon and Olesker-Taylor~\cite[Theorem~E]{HOT26} establish expansion for nilpotent groups when $k$ exceeds the rank of the direct sum of lower central factors by $\Omega(\log|G|)$. Hermon, Huang, and Salez~\cite[Theorem~2.3 and \S3.1]{HHS26} establish a nilpotent-to-abelian reduction (for arbitrary lifts) under their degree condition (DC), while Theorem~2.4 of~\cite{HHS26} gives degree-dependent bounds outside (DC) (and~\cite[Proposition~4.8, \S5.2]{HHS26} also employ commutator-power compression). Theorem~\ref{thm:invisibility} operates under proportional excess $s \ge \delta k$ at bounded class, including regimes outside both~\cite{HOT26} and (DC) in~\cite{HHS26}, and yields both exact gap equality and Cheeger asymptotics. No cutoff or mixing-profile conclusion follows solely from \eqref{eq:invisibility}.
+\end{itemize}
+
+\begin{example}[Separating Theorem~\ref{thm:invisibility} from (DC) and~\cite{HOT26}]
+\label{ex:separation}
+For odd primes $p \to \infty$, let $r = \lceil e^p \rceil$, let $G = H_p^r$ be the direct product of $r$ copies of the Heisenberg group over $\F_p$, and take $k = 4 r$. Then $L = 2$, $A = \F_p^{2r}$, $n = p^{2r}$, $d(A) = 2r$, $s = 2r = k/2$ ($\delta = 1/2$), and $B = \sqrt{p} \to \infty$. By a union bound ($O(k^2/n) = o(1)$), with high probability the projected generators are nonzero and distinct up to sign, so the symmetrized projected support has size $8r$ with equal weights. Meanwhile, the right side of (DC) in~\cite{HHS26} is $\log n / (5\max(\log\log|G|, 2)) = O(r(\log p)/p) = o(r)$, and the direct sum of lower central factors in~\cite[Theorem~E]{HOT26} has rank $3r$ with $k - 3r = r = o(\log|G|)$. Nevertheless, Theorem~\ref{thm:invisibility} yields $\lambda_G = \lambda_A$ and $1 - O(p^{-1/4}) \le h_G/h_A \le 1$ with high probability for every lift.
+\end{example}
+
+\subsection{Exact-Arithmetic Verification Summary}
+
+No theorem in this paper depends on numerical or symbolic computation. Independently of the proofs, the companion verification suite (\texttt{verify.py} / \texttt{replay.py}) executes pure-integer, rational, and exact algebraic checks confirming:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item exact symmetrization invariance on non-abelian groups with non-symmetric measures;
+\item exact cycle Cheeger inequalities \eqref{eq:cycle_cheeger} across $2 \le q \le 50$ and fiber identity \eqref{eq:fiber_l1_l2};
+\item exact Heisenberg Gram matrix $K K^*$ and loopless/looped spectral gap ratios $(1 - p^{-1/2})^{-1} > (p/(p-1))^2$ across odd primes, plus dihedral Cheeger ratios $h_A/h_G = 2^{L-1}$ and relaxation ratios for $2 \le L \le 6$;
+\item exact class-$3$ commutator-power compression identities $[g_1^a, g_2^T, g_3][g_1^b, g_2, g_3] = [g_1, g_2, g_3]^{aT+b}$ in the unit upper-triangular group $U_4(\F_5)$ and exact word-length counts $l_r = 3\cdot 2^{r-1} - 2$;
+\item exact binary hypercube identities $h_A = \lambda_A/2$ and negative-covariance subspace counts on $\F_q^{k-s}$.
+\end{itemize}
+
+\subsection*{AI-Assistance Disclosure}
+
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, and \LaTeX{} typesetting were conducted with AI assistance (large language models). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying standalone exact-arithmetic verification suite is provided solely as an independent sanity check on finite identities and examples. Independent human peer review and formal historical priority remain unestablished.
+
+\begin{thebibliography}{9}
+
+\bibitem{CCKW22}
+P.-E.~Caprace, M.~Conder, M.~Kaluba, and S.~Witzel,
+\emph{Hyperbolic generalized triangle groups, property (T) and finite simple quotients},
+J.\ Lond.\ Math.\ Soc.\ (2) \textbf{106} (2022), no.~4, 3577--3637.
+\href{https://doi.org/10.1112/jlms.12668}{doi:10.1112/jlms.12668}.
+
+\bibitem{EJZ10}
+M.~Ershov and A.~Jaikin-Zapirain,
+\emph{Property (T) for noncommutative universal lattices},
+Invent.\ Math.\ \textbf{179} (2010), no.~2, 303--347.
+\href{https://doi.org/10.1007/s00222-009-0218-2}{doi:10.1007/s00222-009-0218-2},
+\href{https://arxiv.org/abs/0809.4095}{arXiv:0809.4095}.
+
+\bibitem{Hadad10}
+U.~Hadad,
+\emph{Kazhdan constants of group extensions},
+Internat.\ J.\ Algebra Comput.\ \textbf{20} (2010), no.~5, 671--688.
+\href{https://arxiv.org/abs/0902.3152}{arXiv:0902.3152}.
+
+\bibitem{HHS26}
+J.~Hermon, X.~Huang, and J.~Salez,
+\emph{Cutoff for random walks on nilpotent groups},
+preprint (26 October 2026),
+\href{https://arxiv.org/abs/2610.35561}{arXiv:2610.35561v1}.
+
+\bibitem{HOT23}
+J.~Hermon and S.~Olesker-Taylor,
+\emph{Geometry of random Cayley graphs of Abelian groups},
+Ann.\ Appl.\ Probab.\ \textbf{33} (2023), no.~5, 3520--3562.
+\href{https://doi.org/10.1214/22-AAP1899}{doi:10.1214/22-AAP1899},
+\href{https://arxiv.org/abs/2102.02801}{arXiv:2102.02801}.
+
+\bibitem{HOT26}
+J.~Hermon and S.~Olesker-Taylor,
+\emph{Cutoff for almost all random walks on Abelian groups},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{28} (2026), no.~5, 1913--1977.
+\href{https://doi.org/10.4171/JEMS/1743}{doi:10.4171/JEMS/1743},
+\href{https://arxiv.org/abs/2102.02809}{arXiv:2102.02809}.
+
+\end{thebibliography}
+
+\end{document}

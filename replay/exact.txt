@@ -1,0 +1,5 @@
+symmetrization invariance S_3 OK
+word lengths, cycle Cheeger checks 1299 and fiber identity OK
+dihedral 2^(L-1), Heisenberg KK^* (p=2,3,5,7), and odd-prime inequality OK
+class-3 U_4(F_5) commutator-power identities 32 OK
+subspace negative-covariance checks 132 OK
